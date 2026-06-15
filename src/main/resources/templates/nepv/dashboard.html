@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('NEPV — 决策者可视化大屏')}"></head>
+<body>
+
+<nav class="navbar nep-navbar navbar-dark px-3 sticky-top"><div class="container-fluid"><a class="navbar-brand d-flex align-items-center gap-2" href="#"><span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-white bg-opacity-25" style="width:30px;height:30px;font-size:14px;font-weight:800">N</span>NEPV 决策者数据端</a><div class="d-flex align-items-center gap-3"><ul class="nav"><li class="nav-item"><a class="nav-link" href="/nepv/decision">数据概览</a></li><li class="nav-item"><a class="nav-link active" href="/nepv/dashboard">可视化大屏</a></li></ul><span class="user-info"><span id="liveTime">--</span> · <span class="badge bg-success">实时</span></span></div></div></nav>
+
+<div class="nep-dashboard">
+  <div class="row g-3 mb-3" id="kpiRow"></div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8"><div class="nep-chart-panel"><h3>全国各省 AQI 超标热力图</h3><div id="chinaHeatmap" style="width:100%;height:520px"></div></div></div>
+    <div class="col-lg-4"><div class="nep-chart-panel"><h3>AQI 指数分布统计</h3><div id="distChart" style="width:100%;height:260px"></div></div><div class="nep-chart-panel mt-3"><h3>全国网格覆盖率</h3><div id="covChart" style="width:100%;height:200px"></div></div></div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8"><div class="nep-chart-panel"><h3>各省 SO₂ / CO / PM2.5 / AQI 超标对比</h3><div id="provChart" style="width:100%;height:360px"></div></div></div>
+    <div class="col-lg-4"><div class="nep-chart-panel"><h3>近12个月 AQI 超标趋势</h3><div id="trendChart" style="width:100%;height:320px"></div></div></div>
+  </div>
+
+  <div class="d-flex justify-content-between align-items-center nep-footer"><span>Copyright &copy; Neusoft Educational Information Technology Co., Ltd. All Rights Reserved.</span><span id="refreshTime" class="text-muted">数据刷新时间：--</span></div>
+</div>
+
+<script src="/js/nep-charts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  var LV_NAMES={1:'优',2:'良',3:'轻度污染',4:'中度污染',5:'重度污染'};
+  async function loadData(){var ps=[],dist=[],trend=[],cnt={total:0,good:0,over:0},cov={provinceCoverage:'0%',cityCoverage:'0%'};try{var res=await fetch('/api/nepv/stats/all');var json=await res.json();var d=(json.code===200)?json.data:{};ps=d.provinceStats||[];dist=d.aqiDistribution||[];trend=d.aqiTrend||[];cnt=d.detectionCount||cnt;cov=d.coverage||cov}catch(e){console.warn('统计加载失败',e)}renderKPIs(cnt,cov);renderHeatmap(ps);NepCharts.renderDistPie('distChart',dist);NepCharts.renderProvinceBar('provChart',ps);NepCharts.renderTrendLine('trendChart',trend);NepCharts.renderCoverageBar('covChart',cov);var now=new Date();document.getElementById('liveTime').textContent=now.getFullYear()+'-'+String(now.getMonth()+1).padStart(2,'0')+'-'+String(now.getDate()).padStart(2,'0')+' '+String(now.getHours()).padStart(2,'0')+':'+String(now.getMinutes()).padStart(2,'0')+':'+String(now.getSeconds()).padStart(2,'0');document.getElementById('refreshTime').textContent='数据刷新时间：'+now.toLocaleString('zh-CN')}
+  function renderKPIs(cnt,cov){var cards=[{val:cnt.total||0,label:'AQI检测累计数量',color:'#2563eb',icon:'bi-clipboard-data',bar:'#3b82f6'},{val:cnt.good||0,label:'检测结果良好 (AQI≤2)',color:'#16a34a',icon:'bi-check-circle',bar:'#22c55e'},{val:cnt.over||0,label:'检测结果超标 (AQI≥3)',color:'#ef4444',icon:'bi-exclamation-triangle',bar:'#ef4444'},{val:cov.provinceCoverage||'0%',label:'省覆盖率',color:'#d97706',icon:'bi-geo-alt',bar:'#f59e0b'},{val:cov.cityCoverage||'0%',label:'大城市覆盖率',color:'#7c3aed',icon:'bi-building',bar:'#8b5cf6'}];document.getElementById('kpiRow').innerHTML=cards.map(function(c){return'<div class="col-sm-6 col-lg"><div class="nep-kpi" style="border-top:3px solid '+c.bar+'"><div class="d-flex justify-content-between align-items-start"><div class="nep-kpi__val" style="color:'+c.color+'">'+c.val+'</div><i class="bi '+c.icon+' fs-5" style="color:'+c.bar+';opacity:0.5"></i></div><div class="nep-kpi__lbl">'+c.label+'</div></div></div>'}).join('')}
+  function renderHeatmap(ps){var data=ps.map(function(p){var name=p.province,short={北京:'北京市',天津:'天津市',上海:'上海市',重庆:'重庆市',广东:'广东省',福建:'福建省',浙江:'浙江省',江苏:'江苏省',山东:'山东省',辽宁:'辽宁省',吉林:'吉林省',黑龙江:'黑龙江省',河北:'河北省',河南:'河南省',湖北:'湖北省',湖南:'湖南省',江西:'江西省',安徽:'安徽省',四川:'四川省',贵州:'贵州省',云南:'云南省',山西:'山西省',陕西:'陕西省',甘肃:'甘肃省',青海:'青海省',海南:'海南省',台湾:'台湾省',内蒙古:'内蒙古自治区',广西:'广西壮族自治区',西藏:'西藏自治区',宁夏:'宁夏回族自治区',新疆:'新疆维吾尔自治区'};if(short[name])name=short[name];return{name:name,value:p.aqiCount||0}});var chart=NepCharts.initChart('chinaHeatmap');if(!chart)return;chart.showLoading({text:'正在加载中国地图...',color:'#2980b9',maskColor:'rgba(255,255,255,0.9)'});fetch('https://geo.datav.aliyun.com/areas_v3/bound/100000_full.json').then(function(r){return r.json()}).then(function(geo){echarts.registerMap('china',geo);chart.hideLoading();chart.setOption({tooltip:{trigger:'item',formatter:function(p){if(!p.value)return'<strong>'+p.name+'</strong><br/>暂无超标数据';return'<div class="nep-heatmap-tooltip"><strong>'+p.name+'</strong><br/>AQI超标累计：<span style="color:#ef4444;font-weight:700;font-size:16px">'+p.value+'</span> 次</div>'}},visualMap:{min:0,max:Math.max.apply(null,data.map(function(d){return d.value}).concat([50])),left:20,bottom:20,text:['超标多','超标少'],inRange:{color:['#e8f5e9','#fff9c4','#ffcc80','#ff8a65','#ef5350','#c62828']},calculable:true,textStyle:{color:'#64748b',fontSize:10}},geo:{map:'china',roam:false,zoom:1.15,center:[104.5,36],label:{show:true,fontSize:9,color:'#94a3b8'},itemStyle:{areaColor:'#f5f5f5',borderColor:'#d0d0d0',borderWidth:0.8},emphasis:{label:{fontSize:13,fontWeight:'bold',color:'#1a202c'},itemStyle:{areaColor:'#e3f2fd',shadowBlur:12,shadowColor:'rgba(41,128,185,0.2)'}}},series:[{name:'AQI超标',type:'map',map:'china',geoIndex:0,data:data,label:{show:true,fontSize:9,color:'#64748b'},emphasis:{label:{fontSize:13,fontWeight:'bold',color:'#1a202c'}}}]})}).catch(function(err){chart.hideLoading();console.warn('地图加载失败',err);chart.setOption({title:{text:'各省AQI超标统计',left:'center',textStyle:{fontSize:14,color:'#64748b'}},tooltip:{trigger:'axis'},grid:{left:'8%',right:'6%',bottom:'15%',top:'15%',containLabel:true},xAxis:{type:'category',data:data.map(function(d){return d.name}),axisLabel:{color:'#94a3b8',fontSize:9,rotate:45},axisTick:{show:false}},yAxis:{type:'value',axisLabel:{color:'#94a3b8'},splitLine:{lineStyle:{color:'#f1f5f9'}}},series:[{type:'bar',data:data.map(function(d){return d.value}),itemStyle:{borderRadius:[4,4,0,0],color:new echarts.graphic.LinearGradient(0,0,0,1,[{offset:0,color:'#ef5350'},{offset:1,color:'#ffcc80'}])}}]})})}
+  loadData();setInterval(loadData,60000);
+</script>
+</body>
+</html>

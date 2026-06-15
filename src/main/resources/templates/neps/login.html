@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('NEPS — 公众监督员登录')}"></head>
+<body>
+<div class="nep-login-page nep-login-page--neps">
+  <div class="nep-login-box">
+    <div class="nep-login-brand nep-login-brand--neps">
+      <div class="nep-login-brand__logo"><div class="nep-login-brand__mark">N</div><span>NEPS</span></div>
+      <h2>公众监督员</h2>
+      <p>加入空气质量监督网络，为环境保护贡献力量</p>
+      <div class="nep-login-brand__features">
+        <div class="nep-login-brand__feature">观测并反馈空气质量状况</div>
+        <div class="nep-login-brand__feature">实时追踪问题处理进度</div>
+        <div class="nep-login-brand__feature">覆盖全国 34 个省份</div>
+      </div>
+    </div>
+    <div class="nep-login-form">
+      <h3 class="fw-bold mb-1" style="font-size:18px">登录系统</h3>
+      <p class="text-muted mb-4" style="font-size:12px">请使用注册手机号和密码登录</p>
+      <div class="alert alert-danger py-2 d-none" id="errorMsg" style="font-size:12px"></div>
+      <form id="loginForm">
+        <div class="mb-3"><label class="form-label fw-semibold" style="font-size:12px">手机号码</label><input type="tel" class="form-control" id="loginPhone" placeholder="请输入注册手机号" required style="font-size:13px"></div>
+        <div class="mb-3"><label class="form-label fw-semibold" style="font-size:12px">登录密码</label><input type="password" class="form-control" id="loginPwd" placeholder="请输入密码" required style="font-size:13px"></div>
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold" style="font-size:13px">登 录</button>
+      </form>
+      <div class="text-center mt-3" style="font-size:12px">
+        <a href="/neps/register" class="text-decoration-none fw-semibold">注册账号</a>
+        <span class="text-muted mx-2">|</span>
+        <a onclick="openForgotModal()" class="text-decoration-none fw-semibold" style="cursor:pointer">忘记密码？</a>
+        <span class="text-muted mx-2">|</span>
+        <a href="/" class="text-decoration-none fw-semibold">返回首页</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="modal fade" id="forgotModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered" style="max-width:440px">
+    <div class="modal-content border-0 shadow-lg" style="border-radius:12px">
+      <div class="modal-header border-0 pb-0"><h5 class="modal-title fw-bold" style="font-size:16px">重置密码</h5><button type="button" class="btn-close" data-bs-dismiss="modal"></button></div>
+      <div class="modal-body pt-2">
+        <div class="alert alert-success py-2 d-none" id="resetSuccessMsg" style="font-size:12px"></div>
+        <div class="alert alert-danger py-2 d-none" id="resetErrorMsg" style="font-size:12px"></div>
+        <form id="forgotForm">
+          <div class="mb-3"><label class="form-label fw-semibold" style="font-size:12px">注册手机号</label><input type="text" class="form-control" id="resetPhone" placeholder="请输入注册时使用的手机号" required maxlength="11" style="font-size:13px"></div>
+          <div class="mb-3"><label class="form-label fw-semibold" style="font-size:12px">新密码</label><input type="password" class="form-control" id="resetPwd" placeholder="不少于6位" required minlength="6" style="font-size:13px"></div>
+          <div class="mb-3"><label class="form-label fw-semibold" style="font-size:12px">确认新密码</label><input type="password" class="form-control" id="resetPwd2" placeholder="请再次输入新密码" required style="font-size:13px"></div>
+        </form>
+        <p class="text-muted mb-0" style="font-size:11px">输入注册手机号即可重置密码，无需旧密码验证</p>
+      </div>
+      <div class="modal-footer border-0 pt-0">
+        <button type="button" class="btn btn-light" data-bs-dismiss="modal">取 消</button>
+        <button type="button" class="btn btn-primary" id="btnResetSubmit">重置密码</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  var forgotModal;
+  document.addEventListener('DOMContentLoaded',function(){forgotModal=new bootstrap.Modal('#forgotModal')});
+  document.getElementById('loginForm').addEventListener('submit',async function(e){
+    e.preventDefault();
+    var phone=document.getElementById('loginPhone').value.trim(),pwd=document.getElementById('loginPwd').value,err=document.getElementById('errorMsg');
+    err.classList.add('d-none');
+    if(!phone||!pwd){err.textContent='请输入手机号和密码';err.classList.remove('d-none');return}
+    try{
+      var res=await fetch('/api/neps/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,password:pwd})});
+      var data=await res.json();
+      if(data.code===200){sessionStorage.setItem('nep_currentUser',JSON.stringify(data.data));window.location.href='/neps/index'}
+      else{err.textContent=data.message||'登录失败';err.classList.remove('d-none')}
+    }catch(e){err.textContent='服务器连接失败';err.classList.remove('d-none')}
+  });
+  function openForgotModal(){forgotModal.show()}
+  document.getElementById('btnResetSubmit').addEventListener('click',async function(){
+    var phone=document.getElementById('resetPhone').value.trim(),pwd=document.getElementById('resetPwd').value,pwd2=document.getElementById('resetPwd2').value,err=document.getElementById('resetErrorMsg'),suc=document.getElementById('resetSuccessMsg');
+    err.classList.add('d-none');suc.classList.add('d-none');
+    if(!phone){err.textContent='请输入注册手机号';err.classList.remove('d-none');return}
+    if(pwd!==pwd2){err.textContent='两次密码输入不一致';err.classList.remove('d-none');return}
+    if(pwd.length<6){err.textContent='密码不少于6位';err.classList.remove('d-none');return}
+    try{
+      var res=await fetch('/api/neps/reset-password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,newPassword:pwd})});
+      var data=await res.json();
+      if(data.code===200){suc.textContent='密码重置成功！请使用新密码登录';suc.classList.remove('d-none');setTimeout(function(){forgotModal.hide()},2000)}
+      else{err.textContent=data.message||'重置失败';err.classList.remove('d-none')}
+    }catch(ex){err.textContent='服务器连接失败';err.classList.remove('d-none')}
+  });
+</script>
+</body>
+</html>

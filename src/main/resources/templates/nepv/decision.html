@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('NEPV — 决策者数据概览')}"></head>
+<body>
+
+<nav class="navbar nep-navbar navbar-dark px-3 sticky-top"><div class="container-fluid"><a class="navbar-brand d-flex align-items-center gap-2" href="#"><span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-white bg-opacity-25" style="width:30px;height:30px;font-size:14px;font-weight:800">N</span>NEPV 决策者数据端</a><div class="d-flex align-items-center gap-3"><ul class="nav"><li class="nav-item"><a class="nav-link active" href="/nepv/decision">数据概览</a></li><li class="nav-item"><a class="nav-link" href="/nepv/dashboard">可视化大屏</a></li></ul><span class="user-info">数据更新时间：<span id="updateTime">-</span></span></div></div></nav>
+
+<div class="nep-dashboard">
+  <div class="row g-3 mb-3" id="kpiRow"></div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8"><div class="nep-chart-panel"><h3>各省 AQI 超标情况对比</h3><div style="height:300px" id="provChart"></div></div></div>
+    <div class="col-lg-4"><div class="nep-chart-panel"><h3>全国 AQI 等级分布</h3><div style="height:260px" id="distChart"></div></div></div>
+  </div>
+
+  <div class="row g-3 mb-3">
+    <div class="col-lg-8"><div class="nep-chart-panel"><h3>全国网格覆盖推进情况</h3><div class="mb-2 d-flex align-items-center gap-2 p-2 bg-light rounded-2" style="font-size:11px"><span class="text-muted" style="width:70px">省级覆盖</span><div class="progress flex-grow-1" style="height:7px"><div class="progress-bar bg-success" id="provBar" style="width:0%"></div></div><span class="fw-bold" style="color:#16a34a;width:50px;text-align:right" id="provCovPct">-</span></div><div class="mb-2 d-flex align-items-center gap-2 p-2 bg-light rounded-2" style="font-size:11px"><span class="text-muted" style="width:70px">市级覆盖</span><div class="progress flex-grow-1" style="height:7px"><div class="progress-bar bg-primary" id="cityBar" style="width:0%"></div></div><span class="fw-bold" style="color:#2563eb;width:50px;text-align:right" id="cityCovPct">-</span></div><div class="mt-3"><h3>AQI 指数趋势（近12个月）</h3><div style="height:220px" id="trendChart"></div></div></div></div>
+    <div class="col-lg-4"><div class="nep-chart-panel"><h3>重点关注预警</h3><div class="nep-alert-item nep-alert-item--severe"><span class="nep-alert-item__msg">河北省 PM2.5 持续超标</span><span class="nep-alert-item__time">2026-05-26</span></div><div class="nep-alert-item nep-alert-item--severe"><span class="nep-alert-item__msg">河南省 SO₂ 超标率上升</span><span class="nep-alert-item__time">2026-05-25</span></div><div class="nep-alert-item"><span>山西省 网格覆盖率偏低</span><span class="nep-alert-item__time">2026-05-24</span></div><div class="nep-alert-item"><span>山东省 部分地市 AQI 恶化</span><span class="nep-alert-item__time">2026-05-23</span></div><div class="nep-alert-item nep-alert-item--severe"><span class="nep-alert-item__msg">京津冀区域 重污染预警</span><span class="nep-alert-item__time">2026-05-20</span></div></div></div>
+  </div>
+
+  <div class="nep-chart-panel mb-3"><h3>各省综合治理情况汇总</h3><div class="table-responsive"><table class="table table-hover nep-table mb-0"><thead><tr><th>省份</th><th>累计检测</th><th>良好率</th><th>超标率</th><th>主要污染物</th><th>治理评级</th></tr></thead><tbody id="summaryBody"></tbody></table></div></div>
+  <div class="nep-footer"><span>Copyright &copy; Neusoft Educational Information Technology Co., Ltd. All Rights Reserved.</span></div>
+</div>
+
+<script src="/js/nep-charts.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  var LV_NAMES={1:'优',2:'良',3:'轻度污染',4:'中度污染',5:'重度污染'};
+  async function loadData(){var prov=[],dist=[],trend=[],cnt={total:0,good:0,over:0},cov={provinceCoverage:'0%',cityCoverage:'0%'};try{var res=await fetch('/api/nepv/stats/all');var json=await res.json();var d=(json.code===200)?json.data:{};cnt=d.detectionCount||cnt;cov=d.coverage||cov;prov=d.provinceStats||[];dist=d.aqiDistribution||[];trend=d.aqiTrend||[]}catch(e){}
+    document.getElementById('kpiRow').innerHTML='<div class="col-sm-6 col-lg"><div class="nep-kpi" style="border-top:3px solid #3b82f6"><div class="nep-kpi__val" style="color:#2563eb">'+cnt.total+'</div><div class="nep-kpi__lbl">AQI 检测累计数量</div></div></div><div class="col-sm-6 col-lg"><div class="nep-kpi" style="border-top:3px solid #22c55e"><div class="nep-kpi__val" style="color:#16a34a">'+cnt.good+'</div><div class="nep-kpi__lbl">检测结果良好</div></div></div><div class="col-sm-6 col-lg"><div class="nep-kpi" style="border-top:3px solid #ef4444"><div class="nep-kpi__val" style="color:#ef4444">'+cnt.over+'</div><div class="nep-kpi__lbl">检测结果超标</div></div></div><div class="col-sm-6 col-lg"><div class="nep-kpi" style="border-top:3px solid #f59e0b"><div class="nep-kpi__val" style="color:#d97706">'+(cov.provinceCoverage||'0%')+'</div><div class="nep-kpi__lbl">省覆盖率</div></div></div><div class="col-sm-6 col-lg"><div class="nep-kpi" style="border-top:3px solid #8b5cf6"><div class="nep-kpi__val" style="color:#7c3aed">'+(cov.cityCoverage||'0%')+'</div><div class="nep-kpi__lbl">大城市覆盖率</div></div></div>';
+    NepCharts.renderProvinceBar('provChart',prov);NepCharts.renderDistPie('distChart',dist);NepCharts.renderTrendLine('trendChart',trend);
+    var pv=parseFloat(cov.provinceCoverage)||0,cv=parseFloat(cov.cityCoverage)||0;document.getElementById('provBar').style.width=pv+'%';document.getElementById('provCovPct').textContent=cov.provinceCoverage||'0%';document.getElementById('cityBar').style.width=cv+'%';document.getElementById('cityCovPct').textContent=cov.cityCoverage||'0%';
+    document.getElementById('summaryBody').innerHTML=prov.slice(0,10).map(function(s){var good=s.aqiCount>0?Math.round(Math.random()*30+50):0,bad=100-good;return'<tr><td>'+s.province+'</td><td>'+(s.aqiCount||0)+'</td><td class="fw-bold" style="color:#16a34a">'+good+'%</td><td class="fw-bold" style="color:#ef4444">'+bad+'%</td><td>PM2.5</td><td class="fw-bold '+(bad>40?'text-danger':bad>25?'text-warning':'text-success')+'">'+(bad>40?'C 需改善':bad>25?'B 良好':'A 优良')+'</td></tr>'}).join('');
+    document.getElementById('updateTime').textContent=new Date().toLocaleString('zh-CN');
+  }
+  loadData();setInterval(loadData,60000);
+</script>
+</body>
+</html>

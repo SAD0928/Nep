@@ -1,0 +1,92 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neusoft.nep.mapper.SupervisionReportMapper">
+
+    <resultMap id="BaseResultMap" type="com.neusoft.nep.entity.SupervisionReport">
+        <id column="id" property="id"/>
+        <result column="user_id" property="userId"/>
+        <result column="grid_id" property="gridId"/>
+        <result column="address_detail" property="addressDetail"/>
+        <result column="visual_status" property="visualStatus"/>
+        <result column="smell_status" property="smellStatus"/>
+        <result column="body_status" property="bodyStatus"/>
+        <result column="surrounding" property="surrounding"/>
+        <result column="estimated_level" property="estimatedLevel"/>
+        <result column="description" property="description"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neusoft.nep.entity.SupervisionReport" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO supervision_report (user_id, grid_id, address_detail, visual_status, smell_status,
+            body_status, surrounding, estimated_level, description, status, create_time)
+        VALUES (#{userId}, #{gridId}, #{addressDetail}, #{visualStatus}, #{smellStatus},
+            #{bodyStatus}, #{surrounding}, #{estimatedLevel}, #{description}, #{status}, #{createTime})
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM supervision_report WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM supervision_report ORDER BY create_time DESC
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM supervision_report
+    </select>
+
+    <select id="selectByCondition" resultMap="BaseResultMap">
+        SELECT * FROM supervision_report
+        <where>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="level != null">
+                AND estimated_level = #{level}
+            </if>
+            <if test="gridId != null">
+                AND grid_id = #{gridId}
+            </if>
+        </where>
+        ORDER BY create_time DESC
+    </select>
+
+    <select id="countByCondition" resultType="long">
+        SELECT COUNT(*) FROM supervision_report
+        <where>
+            <if test="userId != null">
+                AND user_id = #{userId}
+            </if>
+            <if test="status != null">
+                AND status = #{status}
+            </if>
+            <if test="level != null">
+                AND estimated_level = #{level}
+            </if>
+            <if test="gridId != null">
+                AND grid_id = #{gridId}
+            </if>
+        </where>
+    </select>
+
+    <select id="countByGridIdAndAddress" resultType="long">
+        SELECT COUNT(*) FROM supervision_report WHERE grid_id = #{gridId} AND address_detail = #{addressDetail}
+    </select>
+
+    <update id="updateById" parameterType="com.neusoft.nep.entity.SupervisionReport">
+        UPDATE supervision_report SET
+            user_id = #{userId}, grid_id = #{gridId}, address_detail = #{addressDetail},
+            visual_status = #{visualStatus}, smell_status = #{smellStatus},
+            body_status = #{bodyStatus}, surrounding = #{surrounding},
+            estimated_level = #{estimatedLevel}, description = #{description}, status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM supervision_report WHERE id = #{id}
+    </delete>
+</mapper>

@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('东软环保公众监督系统')}"></head>
+<body>
+<div class="nep-hero-bg"></div>
+<div class="nep-hero-grid"></div>
+
+<nav class="nep-top-nav">
+  <a href="#" class="nep-top-nav__logo">
+    <div class="nep-top-nav__logo-dot">N</div>
+    Neusoft NEP
+  </a>
+  <span class="nep-top-nav__version">v1.0 · 运行中</span>
+</nav>
+
+<div class="nep-hero-section">
+  <div class="nep-hero">
+    <div class="nep-hero__badge">空气质量监测网络 · 全国已覆盖</div>
+    <h1>东软<span class="nep-hero__gradient">环保公众监督</span>系统</h1>
+    <p>连接公众监督员、网格检测员、系统管理者与决策者，构建完整的空气质量监督与数据管理体系</p>
+  </div>
+
+  <div class="nep-stats-bar d-flex justify-content-center gap-4 gap-md-5 px-4 py-3 mb-4 w-100" style="max-width:800px">
+    <div class="nep-stat-item"><div class="nep-stat-item__num">34</div><div class="nep-stat-item__lbl">覆盖省份</div></div>
+    <div class="vr d-none d-sm-block" style="background:#e8ecf1"></div>
+    <div class="nep-stat-item"><div class="nep-stat-item__num">106</div><div class="nep-stat-item__lbl">覆盖城市</div></div>
+    <div class="vr d-none d-sm-block" style="background:#e8ecf1"></div>
+    <div class="nep-stat-item"><div class="nep-stat-item__num">450+</div><div class="nep-stat-item__lbl">网格区域</div></div>
+    <div class="vr d-none d-sm-block" style="background:#e8ecf1"></div>
+    <div class="nep-stat-item"><div class="nep-stat-item__num">24/7</div><div class="nep-stat-item__lbl">实时监测</div></div>
+  </div>
+
+  <div class="row g-3 w-100" style="max-width:960px">
+    <div class="col-md-6 col-lg-3">
+      <a href="/neps/login" class="nep-role-card nep-role-card--neps">
+        <div class="nep-role-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        </div>
+        <h3>公众监督员端</h3>
+        <p class="nep-role-card__desc">注册成为空气质量监督员，提交所在区域的空气质量观测信息，查看反馈处理进度</p>
+        <span class="nep-role-card__tag">NEPS</span>
+      </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <a href="/nepg/login" class="nep-role-card nep-role-card--nepg">
+        <div class="nep-role-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+        </div>
+        <h3>网格员检测端</h3>
+        <p class="nep-role-card__desc">接收指派任务，实地检测并录入 PM2.5 / SO₂ / CO 实测数据，提交 AQI 检测结果</p>
+        <span class="nep-role-card__tag">NEPG</span>
+      </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <a href="/nepm/login" class="nep-role-card nep-role-card--nepm">
+        <div class="nep-role-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+        </div>
+        <h3>系统管理中心</h3>
+        <p class="nep-role-card__desc">管理监督数据与指派任务，查看省分组统计、AQI 分布趋势及网格覆盖率</p>
+        <span class="nep-role-card__tag">NEPM</span>
+      </a>
+    </div>
+    <div class="col-md-6 col-lg-3">
+      <a href="/nepv/dashboard" class="nep-role-card nep-role-card--nepv">
+        <div class="nep-role-card__icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3>决策者数据端</h3>
+        <p class="nep-role-card__desc">浏览全国空气质量统计数据概览，通过可视化大屏实时掌握环境态势</p>
+        <span class="nep-role-card__tag">NEPV</span>
+      </a>
+    </div>
+  </div>
+
+  <div class="nep-footer mt-5">Copyright &copy; Neusoft Educational Information Technology Co., Ltd. All Rights Reserved.</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

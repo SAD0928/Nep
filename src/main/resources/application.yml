@@ -1,0 +1,5 @@
+# Removed — configuration migrated to:
+#   src/main/resources/jdbc.properties (database)
+#   src/main/resources/spring/applicationContext.xml (Spring, MyBatis, transactions)
+#   src/main/resources/spring/spring-mvc.xml (Spring MVC, Thymeleaf, static resources)
+#   src/main/webapp/WEB-INF/web.xml (Servlet, session, encoding filter)

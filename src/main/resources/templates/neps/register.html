@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('NEPS — 公众监督员注册')}"></head>
+<body>
+<div class="nep-register-page">
+  <div class="nep-register-box">
+    <div class="nep-register-brand">
+      <div class="nep-register-brand__logo"><div class="nep-register-brand__mark">N</div><span>NEPS</span></div>
+      <h2>加入监督网络</h2>
+      <p>注册成为空气质量公众监督员，随时随地反馈您所在区域的空气质量状况</p>
+    </div>
+    <div class="nep-register-form">
+      <h3 class="fw-bold mb-1" style="font-size:17px">创建账号</h3>
+      <p class="text-muted mb-3" style="font-size:11px">注册信息将用于身份识别和反馈联系</p>
+      <div class="alert alert-danger py-2 d-none" id="errorMsg" style="font-size:11px"></div>
+      <div class="alert alert-success py-2 d-none" id="successMsg" style="font-size:11px"></div>
+      <form id="registerForm">
+        <div class="mb-2"><label class="form-label fw-semibold mb-1" style="font-size:11px">手机号码 <span class="text-muted fw-normal">（身份唯一识别）</span></label><input type="tel" class="form-control form-control-sm" id="regPhone" placeholder="请输入手机号码" required></div>
+        <div class="row g-2 mb-2"><div class="col"><label class="form-label fw-semibold mb-1" style="font-size:11px">登录密码</label><input type="password" class="form-control form-control-sm" id="regPwd" placeholder="请设置密码" required></div><div class="col"><label class="form-label fw-semibold mb-1" style="font-size:11px">确认密码</label><input type="password" class="form-control form-control-sm" id="regPwd2" placeholder="请再次输入" required></div></div>
+        <div class="row g-2 mb-2"><div class="col"><label class="form-label fw-semibold mb-1" style="font-size:11px">真实姓名</label><input type="text" class="form-control form-control-sm" id="regName" placeholder="便于联系" required></div><div class="col"><label class="form-label fw-semibold mb-1" style="font-size:11px">年龄</label><input type="number" class="form-control form-control-sm" id="regAge" placeholder="年龄" min="1" max="120"></div></div>
+        <div class="mb-2"><label class="form-label fw-semibold mb-1" style="font-size:11px">性别</label><div class="d-flex gap-3"><div class="form-check"><input class="form-check-input" type="radio" name="gender" value="1" checked><label class="form-check-label" style="font-size:12px">男</label></div><div class="form-check"><input class="form-check-input" type="radio" name="gender" value="0"><label class="form-check-label" style="font-size:12px">女</label></div></div><input type="hidden" id="regGender" value="1"></div>
+        <div class="row g-2 mb-2"><div class="col"><label class="form-label fw-semibold mb-1" style="font-size:11px">省份</label><select class="form-select form-select-sm" id="provinceSelect" onchange="loadCities()"><option value="">请选择省份</option></select></div><div class="col"><label class="form-label fw-semibold mb-1" style="font-size:11px">城市</label><select class="form-select form-select-sm" id="citySelect"><option value="">请先选择省份</option></select></div></div>
+        <div class="mb-2"><label class="form-label fw-semibold mb-1" style="font-size:11px">具体观测地址 <span class="text-muted fw-normal">(选填)</span></label><input type="text" class="form-control form-control-sm" id="regAddr" placeholder="请填写观测的具体地址"></div>
+        <button type="submit" class="btn btn-primary w-100 py-2 fw-semibold mt-2" style="font-size:13px">完成注册</button>
+        <button type="reset" class="btn btn-light w-100 py-2 mt-1" style="font-size:12px">重 置</button>
+      </form>
+      <div class="text-center mt-2" style="font-size:11px">已有账号？<a href="/neps/login" class="fw-semibold text-decoration-none">返回登录</a></div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  var gridCache={};
+  document.querySelectorAll('input[name="gender"]').forEach(function(r){r.addEventListener('change',function(){document.getElementById('regGender').value=this.value})});
+  (async function loadProvinces(){try{var res=await fetch('/api/neps/provinces');var data=await res.json();if(data.code===200){var sel=document.getElementById('provinceSelect');data.data.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o)})}}catch(e){}})();
+  async function loadCities(){var prov=document.getElementById('provinceSelect').value,c=document.getElementById('citySelect');c.innerHTML='<option value="">加载中...</option>';if(!prov){c.innerHTML='<option value="">请先选择省份</option>';return}if(gridCache[prov]){c.innerHTML='<option value="">请选择城市</option>';gridCache[prov].forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.city;c.appendChild(o)});return}try{var res=await fetch('/api/neps/grids?province='+encodeURIComponent(prov));var data=await res.json();if(data.code===200){gridCache[prov]=data.data;c.innerHTML='<option value="">请选择城市</option>';data.data.forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.city;c.appendChild(o)})}}catch(e){c.innerHTML='<option value="">加载失败</option>'}}
+  document.getElementById('registerForm').addEventListener('submit',async function(e){e.preventDefault();var phone=document.getElementById('regPhone').value.trim(),pwd=document.getElementById('regPwd').value,pwd2=document.getElementById('regPwd2').value,name=document.getElementById('regName').value.trim(),err=document.getElementById('errorMsg'),suc=document.getElementById('successMsg');err.classList.add('d-none');suc.classList.add('d-none');if(!phone||!pwd||!name){err.textContent='请填写必填项';err.classList.remove('d-none');return}if(pwd!==pwd2){err.textContent='两次密码输入不一致';err.classList.remove('d-none');return}try{var res=await fetch('/api/neps/register',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({phone:phone,password:pwd,realName:name,age:document.getElementById('regAge').value||null,gender:parseInt(document.getElementById('regGender').value),gridId:parseInt(document.getElementById('citySelect').value)||null,addressDetail:document.getElementById('regAddr').value})});var data=await res.json();if(data.code===200){sessionStorage.setItem('nep_currentUser',JSON.stringify(data.data));suc.textContent='注册成功！即将跳转到主页...';suc.classList.remove('d-none');setTimeout(function(){window.location.href='/neps/index'},1200)}else{err.textContent=data.message||'注册失败';err.classList.remove('d-none')}}catch(e){err.textContent='服务器连接失败';err.classList.remove('d-none')}});
+</script>
+</body>
+</html>

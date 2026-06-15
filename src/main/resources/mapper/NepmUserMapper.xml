@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neusoft.nep.mapper.NepmUserMapper">
+
+    <resultMap id="BaseResultMap" type="com.neusoft.nep.entity.NepmUser">
+        <id column="id" property="id"/>
+        <result column="employee_code" property="employeeCode"/>
+        <result column="password" property="password"/>
+        <result column="real_name" property="realName"/>
+        <result column="status" property="status"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neusoft.nep.entity.NepmUser" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO nepm_user (employee_code, password, real_name, status, create_time)
+        VALUES (#{employeeCode}, #{password}, #{realName}, #{status}, NOW())
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM nepm_user WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM nepm_user ORDER BY id
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM nepm_user
+    </select>
+
+    <select id="selectByEmployeeCode" resultMap="BaseResultMap">
+        SELECT * FROM nepm_user WHERE employee_code = #{employeeCode}
+    </select>
+
+    <update id="updateById" parameterType="com.neusoft.nep.entity.NepmUser">
+        UPDATE nepm_user SET
+            employee_code = #{employeeCode}, password = #{password},
+            real_name = #{realName}, status = #{status}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM nepm_user WHERE id = #{id}
+    </delete>
+</mapper>

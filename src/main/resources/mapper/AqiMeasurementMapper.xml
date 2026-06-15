@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.neusoft.nep.mapper.AqiMeasurementMapper">
+
+    <resultMap id="BaseResultMap" type="com.neusoft.nep.entity.AqiMeasurement">
+        <id column="id" property="id"/>
+        <result column="assignment_id" property="assignmentId"/>
+        <result column="grid_user_id" property="gridUserId"/>
+        <result column="pm25_level" property="pm25Level"/>
+        <result column="so2_level" property="so2Level"/>
+        <result column="co_level" property="coLevel"/>
+        <result column="aqi_level" property="aqiLevel"/>
+        <result column="remark" property="remark"/>
+        <result column="measure_time" property="measureTime"/>
+        <result column="create_time" property="createTime"/>
+    </resultMap>
+
+    <insert id="insert" parameterType="com.neusoft.nep.entity.AqiMeasurement" useGeneratedKeys="true" keyProperty="id">
+        INSERT INTO aqi_measurement (assignment_id, grid_user_id, pm25_level, so2_level,
+            co_level, aqi_level, remark, measure_time, create_time)
+        VALUES (#{assignmentId}, #{gridUserId}, #{pm25Level}, #{so2Level},
+            #{coLevel}, #{aqiLevel}, #{remark}, #{measureTime}, NOW())
+    </insert>
+
+    <select id="selectById" resultMap="BaseResultMap">
+        SELECT * FROM aqi_measurement WHERE id = #{id}
+    </select>
+
+    <select id="selectAll" resultMap="BaseResultMap">
+        SELECT * FROM aqi_measurement ORDER BY create_time DESC
+    </select>
+
+    <select id="countAll" resultType="long">
+        SELECT COUNT(*) FROM aqi_measurement
+    </select>
+
+    <select id="selectByAssignmentId" resultMap="BaseResultMap">
+        SELECT * FROM aqi_measurement WHERE assignment_id = #{assignmentId}
+    </select>
+
+    <select id="countByAqiLevel" resultType="long">
+        SELECT COUNT(*) FROM aqi_measurement WHERE aqi_level = #{aqiLevel}
+    </select>
+
+    <select id="countByAqiLevelLe" resultType="long">
+        SELECT COUNT(*) FROM aqi_measurement WHERE aqi_level &lt;= #{aqiLevel}
+    </select>
+
+    <select id="countByAqiLevelGe" resultType="long">
+        SELECT COUNT(*) FROM aqi_measurement WHERE aqi_level &gt;= #{aqiLevel}
+    </select>
+
+    <select id="countByMeasureTimeBetweenAndAqiLevelGe" resultType="long">
+        SELECT COUNT(*) FROM aqi_measurement
+        WHERE measure_time &gt;= #{startTime} AND measure_time &lt; #{endTime}
+        AND aqi_level &gt;= #{aqiLevel}
+    </select>
+
+    <select id="countByCreateTimeBetweenAndAqiLevelGe" resultType="long">
+        SELECT COUNT(*) FROM aqi_measurement
+        WHERE create_time &gt;= #{startTime} AND create_time &lt; #{endTime}
+        AND aqi_level &gt;= #{aqiLevel}
+    </select>
+
+    <update id="updateById" parameterType="com.neusoft.nep.entity.AqiMeasurement">
+        UPDATE aqi_measurement SET
+            assignment_id = #{assignmentId}, grid_user_id = #{gridUserId},
+            pm25_level = #{pm25Level}, so2_level = #{so2Level}, co_level = #{coLevel},
+            aqi_level = #{aqiLevel}, remark = #{remark}, measure_time = #{measureTime}
+        WHERE id = #{id}
+    </update>
+
+    <delete id="deleteById">
+        DELETE FROM aqi_measurement WHERE id = #{id}
+    </delete>
+</mapper>

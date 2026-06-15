@@ -1,0 +1,21 @@
+<!-- NEP 公共顶栏片段 — Bootstrap 深蓝色导航栏 -->
+<nav th:fragment="topbar(brand, userName, navLinks)" class="navbar nep-navbar navbar-dark px-3">
+  <div class="container-fluid">
+    <a class="navbar-brand d-flex align-items-center gap-2" th:href="${navHomeUrl} ?: '#'">
+      <span class="d-inline-flex align-items-center justify-content-center rounded-2 bg-white bg-opacity-25" style="width:28px;height:28px;font-size:14px;font-weight:800;">N</span>
+      <span th:text="${brand} ?: '东软环保公众监督系统'">东软环保公众监督系统</span>
+    </a>
+    <div class="d-flex align-items-center gap-3">
+      <div th:if="${navLinks != null}" class="d-flex gap-1">
+        <a th:each="link : ${navLinks}" th:href="${link.url}" th:text="${link.label}"
+           th:classappend="${link.active} ? 'active' : ''"
+           class="nav-link">链接</a>
+      </div>
+      <span class="user-info" th:if="${userName != null}">
+        <span th:text="${userName}">用户</span>
+        <span class="mx-1">|</span>
+        <a class="text-white text-decoration-none cursor-pointer" onclick="logout()" style="cursor:pointer">退出登录</a>
+      </span>
+    </div>
+  </div>
+</nav>

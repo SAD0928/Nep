@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="zh-CN" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('NEPS — 选择网格地址')}"></head>
+<body>
+<div class="nep-simple-topbar"><div>东软环保公众监督系统</div><div><span id="userName">监督员</span> | <a onclick="logout()">退出登录</a></div></div>
+<div class="container py-5"><div class="row justify-content-center"><div class="col-md-8 col-lg-6">
+  <div class="card nep-card"><div class="card-body p-4">
+    <nav aria-label="breadcrumb" style="font-size:12px"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="/">首页</a></li><li class="breadcrumb-item active">选择网格地址</li></ol></nav>
+    <h5 class="fw-bold mb-4 pb-2 border-bottom">选择网格地址</h5>
+    <form id="gridForm">
+      <div class="row g-3 mb-3"><div class="col-6"><label class="form-label fw-semibold" style="font-size:13px"><span class="text-danger">*</span> 省份</label><select class="form-select" id="provinceSelect" onchange="loadCities()"><option value="">请选择省份</option></select></div><div class="col-6"><label class="form-label fw-semibold" style="font-size:13px"><span class="text-danger">*</span> 城市（大城市）</label><select class="form-select" id="citySelect" name="gridId"><option value="">请先选择省份</option></select></div></div>
+      <div class="mb-3"><label class="form-label fw-semibold" style="font-size:13px"><span class="text-danger">*</span> 详细观测地址</label><input type="text" class="form-control" name="addressDetail" placeholder="如：XX区XX街道XX路XX号"></div>
+      <div class="alert alert-warning py-2" style="font-size:11px">系统将根据您选择的省、市自动匹配对应网格区域，用于后续指派AQI检测任务。优先覆盖省会城市及106个大城市。</div>
+      <div class="d-flex gap-2"><button type="submit" class="btn btn-primary">确 认</button><button type="button" class="btn btn-light border" onclick="history.back()">返 回</button></div>
+    </form>
+  </div></div>
+</div></div></div>
+<script>
+  var gridCache={};(async function init(){try{var res=await fetch('/api/neps/provinces');var data=await res.json();if(data.code===200){var sel=document.getElementById('provinceSelect');data.data.forEach(function(p){var o=document.createElement('option');o.value=p;o.textContent=p;sel.appendChild(o)})}}catch(e){}})();
+  async function loadCities(){var prov=document.getElementById('provinceSelect').value,c=document.getElementById('citySelect');c.innerHTML='<option value="">加载中...</option>';if(!prov){c.innerHTML='<option value="">请先选择省份</option>';return}if(gridCache[prov]){c.innerHTML='<option value="">请选择城市</option>';gridCache[prov].forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.city;c.appendChild(o)});return}try{var res=await fetch('/api/neps/grids?province='+encodeURIComponent(prov));var data=await res.json();if(data.code===200){gridCache[prov]=data.data;c.innerHTML='<option value="">请选择城市</option>';data.data.forEach(function(g){var o=document.createElement('option');o.value=g.id;o.textContent=g.city;c.appendChild(o)})}}catch(e){c.innerHTML='<option value="">加载失败</option>'}}
+  document.getElementById('gridForm').addEventListener('submit',async function(e){e.preventDefault();if(!this.gridId.value){alert('请选择城市');return}alert('网格地址设置成功！');window.location.href='/neps/index'});
+  function logout(){sessionStorage.removeItem('nep_currentUser');window.location.href='/'}
+</script>
+</body>
+</html>

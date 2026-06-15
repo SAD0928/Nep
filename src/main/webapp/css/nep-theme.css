@@ -1,0 +1,1127 @@
+/* ============================================================
+   NEP 东软环保公众监督系统 — 企业级 Bootstrap 5 主题样式表
+   所有页面样式集中管理，无内联 <style> 依赖
+   设计色系：深蓝 #1a5276 / 主蓝 #2980b9
+   ============================================================ */
+
+/* ==========================================
+   1. CSS 变量定义
+   ========================================== */
+:root {
+  --nep-dark: #1a5276;
+  --nep-primary: #2980b9;
+  --nep-primary-hover: #1a5276;
+  --nep-bg: #f0f2f5;
+  --nep-surface: #ffffff;
+  --nep-border: #dcdfe6;
+  --nep-text: #2c3e50;
+  --nep-text-sec: #64748b;
+  --nep-text-muted: #94a3b8;
+  --nep-radius: 8px;
+  --nep-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 4px 12px rgba(0,0,0,0.03);
+  --nep-shadow-lg: 0 20px 60px rgba(0,0,0,0.08);
+}
+
+/* ==========================================
+   2. Bootstrap 主色覆盖
+   ========================================== */
+:root,
+[data-bs-theme=light] {
+  --bs-primary: #2980b9;
+  --bs-primary-rgb: 41, 128, 185;
+  --bs-primary-dark: #1a5276;
+  --bs-link-color: #2980b9;
+  --bs-link-hover-color: #1a5276;
+}
+.text-primary { color: var(--nep-primary) !important; }
+.bg-primary { background-color: var(--nep-primary) !important; }
+.btn-primary {
+  --bs-btn-bg: #2980b9;
+  --bs-btn-border-color: #2980b9;
+  --bs-btn-hover-bg: #1a5276;
+  --bs-btn-hover-border-color: #1a5276;
+  --bs-btn-active-bg: #1a5276;
+  --bs-btn-active-border-color: #1a5276;
+}
+.btn-outline-primary {
+  --bs-btn-color: #2980b9;
+  --bs-btn-border-color: #2980b9;
+  --bs-btn-hover-bg: #2980b9;
+  --bs-btn-hover-border-color: #2980b9;
+}
+
+/* ==========================================
+   3. 全局基础
+   ========================================== */
+body {
+  font-family: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  background: var(--nep-bg);
+  color: var(--nep-text);
+  -webkit-font-smoothing: antialiased;
+}
+.form-control:focus,
+.form-select:focus {
+  border-color: #60a5fa;
+  box-shadow: 0 0 0 3px rgba(41, 128, 185, 0.08);
+}
+
+/* ==========================================
+   4. 导航栏 (Navbar)
+   ========================================== */
+.nep-navbar {
+  background: var(--nep-dark) !important;
+}
+.nep-navbar .navbar-brand {
+  color: #fff !important;
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.03em;
+}
+.nep-navbar .nav-link {
+  color: #aed6f1 !important;
+  font-size: 13px;
+}
+.nep-navbar .nav-link:hover,
+.nep-navbar .nav-link.active {
+  color: #fff !important;
+}
+.nep-navbar .user-info {
+  color: #aed6f1;
+  font-size: 13px;
+}
+
+/* ==========================================
+   5. 侧边栏布局 (Sidebar Layout)
+   用于 NEPS / NEPG / NEPM 内页
+   ========================================== */
+.nep-layout {
+  display: flex;
+  min-height: 100vh;
+}
+.nep-layout-sidebar {
+  width: 200px;
+  background: #fff;
+  border-right: 1px solid #e8ecf1;
+  display: flex;
+  flex-direction: column;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+}
+.nep-layout-sidebar--wide {
+  width: 210px;
+}
+.nep-layout-sidebar__header {
+  padding: 18px 16px 14px;
+  border-bottom: 1px solid #e8ecf1;
+}
+.nep-layout-sidebar__brand {
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nep-layout-sidebar__brand-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 6px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 12px;
+}
+.nep-layout-sidebar__version {
+  font-size: 10px;
+  color: #94a3b8;
+  margin-top: 2px;
+  margin-left: 34px;
+}
+.nep-layout-sidebar__nav {
+  flex: 1;
+  overflow-y: auto;
+  padding: 8px 0;
+}
+.nep-layout-sidebar__section {
+  font-size: 10px;
+  font-weight: 600;
+  color: #94a3b8;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  padding: 10px 16px 4px;
+}
+.nep-layout-sidebar__link {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 14px;
+  margin: 1px 8px;
+  border-radius: 6px;
+  font-size: 12px;
+  color: #64748b;
+  text-decoration: none;
+  border: none;
+  background: none;
+  width: calc(100% - 16px);
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+  font-weight: 450;
+  transition: all 0.15s;
+  position: relative;
+}
+.nep-layout-sidebar__link:hover {
+  background: #eff6ff;
+  color: #2980b9;
+}
+.nep-layout-sidebar__link--active {
+  background: #eff6ff;
+  color: #2980b9;
+  font-weight: 600;
+}
+.nep-layout-sidebar__link--green:hover,
+.nep-layout-sidebar__link--green.nep-layout-sidebar__link--active {
+  background: #f0fdf4;
+  color: #16a34a;
+}
+.nep-layout-sidebar__badge {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  min-width: 18px;
+  height: 18px;
+  border-radius: 9px;
+  background: #ef4444;
+  color: #fff;
+  font-size: 10px;
+  font-weight: 700;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 0 5px;
+}
+.nep-layout-sidebar__footer {
+  padding: 12px 16px;
+  border-top: 1px solid #e8ecf1;
+  font-size: 11px;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nep-layout-main {
+  flex: 1;
+  margin-left: 200px;
+  padding: 20px 24px;
+}
+.nep-layout-main--wide {
+  margin-left: 210px;
+}
+@media (max-width: 768px) {
+  .nep-layout-sidebar {
+    width: 60px;
+  }
+  .nep-layout-sidebar--wide {
+    width: 60px;
+  }
+  .nep-layout-sidebar__link span,
+  .nep-layout-sidebar__version,
+  .nep-layout-sidebar__section,
+  .nep-layout-sidebar__footer span {
+    display: none;
+  }
+  .nep-layout-main {
+    margin-left: 60px;
+  }
+  .nep-layout-main--wide {
+    margin-left: 60px;
+  }
+}
+
+/* ==========================================
+   6. 登录页 (Login Page)
+   所有角色共用：neps / nepg / nepm / nepv
+   ========================================== */
+.nep-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.nep-login-page--neps {
+  background: linear-gradient(160deg, #f0f4f8 0%, #e8eef5 40%, #eef2f8 100%);
+}
+.nep-login-page--nepg {
+  background: linear-gradient(160deg, #f0f4f8 0%, #e8eef5 40%, #f0fdf4 100%);
+}
+.nep-login-page--nepm {
+  background: linear-gradient(160deg, #f0f4f8 0%, #e8eef5 40%, #fefce8 100%);
+}
+.nep-login-box {
+  display: flex;
+  width: 780px;
+  min-height: 460px;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 20px 60px rgba(0,0,0,0.08);
+}
+.nep-login-brand {
+  width: 340px;
+  flex-shrink: 0;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.nep-login-brand::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.nep-login-brand--neps {
+  background: linear-gradient(160deg, #1d4ed8 0%, #4f46e5 60%, #7c3aed 100%);
+}
+.nep-login-brand--nepg {
+  background: linear-gradient(160deg, #15803d 0%, #16a34a 50%, #0ea5e9 100%);
+}
+.nep-login-brand--nepm {
+  background: linear-gradient(160deg, #b45309 0%, #d97706 40%, #f59e0b 80%, #16a34a 100%);
+}
+.nep-login-brand__logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 16px;
+  position: relative;
+  z-index: 1;
+}
+.nep-login-brand__mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 10px;
+  background: rgba(255,255,255,0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  font-weight: 800;
+}
+.nep-login-brand h2 {
+  font-size: 24px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+.nep-login-brand p {
+  font-size: 12px;
+  opacity: 0.7;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+.nep-login-brand .nep-login-brand__features {
+  margin-top: 28px;
+  position: relative;
+  z-index: 1;
+}
+.nep-login-brand__feature {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  opacity: 0.65;
+  margin-bottom: 8px;
+}
+.nep-login-brand__feature::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.5);
+}
+.nep-login-form {
+  flex: 1;
+  padding: 48px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+@media (max-width: 768px) {
+  .nep-login-box {
+    flex-direction: column;
+    width: 92vw;
+  }
+  .nep-login-brand {
+    width: 100%;
+    padding: 32px 28px;
+    min-height: 180px;
+  }
+  .nep-login-form {
+    padding: 32px 24px;
+  }
+}
+
+/* ==========================================
+   7. 注册页 (Register Page)
+   ========================================== */
+.nep-register-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #f0f4f8 0%, #e8eef5 40%, #eef2f8 100%);
+  padding: 24px;
+}
+.nep-register-box {
+  display: flex;
+  width: 880px;
+  min-height: 560px;
+  background: #fff;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 20px 60px rgba(0,0,0,0.08);
+}
+.nep-register-brand {
+  width: 300px;
+  flex-shrink: 0;
+  background: linear-gradient(160deg, #1d4ed8 0%, #4f46e5 60%, #7c3aed 100%);
+  padding: 48px 36px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+.nep-register-brand::after {
+  content: '';
+  position: absolute;
+  top: -60px;
+  right: -60px;
+  width: 200px;
+  height: 200px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+}
+.nep-register-brand__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+.nep-register-brand__mark {
+  width: 38px;
+  height: 38px;
+  border-radius: 9px;
+  background: rgba(255,255,255,0.16);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  font-weight: 800;
+}
+.nep-register-brand h2 {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+  position: relative;
+  z-index: 1;
+}
+.nep-register-brand p {
+  font-size: 12px;
+  opacity: 0.7;
+  line-height: 1.7;
+  position: relative;
+  z-index: 1;
+}
+.nep-register-form {
+  flex: 1;
+  padding: 32px 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  overflow-y: auto;
+}
+@media (max-width: 768px) {
+  .nep-register-box {
+    flex-direction: column;
+    width: 94vw;
+  }
+  .nep-register-brand {
+    width: 100%;
+    padding: 28px 24px;
+    min-height: 150px;
+  }
+  .nep-register-form {
+    padding: 24px 20px;
+  }
+}
+
+/* ==========================================
+   8. 首页角色卡片 (Landing Page)
+   ========================================== */
+.nep-hero-section {
+  position: relative;
+  z-index: 10;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 24px;
+}
+.nep-hero-bg {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: radial-gradient(ellipse 80% 60% at 50% 0%, rgba(34,197,94,0.06) 0%, transparent 60%),
+              radial-gradient(ellipse 60% 50% at 80% 80%, rgba(41,128,185,0.05) 0%, transparent 55%),
+              radial-gradient(ellipse 50% 50% at 20% 70%, rgba(6,182,212,0.04) 0%, transparent 50%);
+  z-index: 0;
+  pointer-events: none;
+}
+.nep-hero-grid {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image: radial-gradient(rgba(148,163,184,0.12) 1px, transparent 0);
+  background-size: 48px 48px;
+  z-index: 1;
+  pointer-events: none;
+}
+.nep-top-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 100;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px 32px;
+}
+.nep-top-nav__logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #1e293b;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.nep-top-nav__logo-dot {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #22c55e, #06b6d4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  font-size: 16px;
+}
+.nep-top-nav__version {
+  font-size: 12px;
+  color: #94a3b8;
+  background: #f1f5f9;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+.nep-role-card {
+  position: relative;
+  background: #fff;
+  border-radius: 16px;
+  padding: 28px 24px 24px;
+  cursor: pointer;
+  text-decoration: none;
+  color: inherit;
+  border: 1px solid #e8ecf1;
+  transition: all 0.25s cubic-bezier(0.4,0,0.2,1);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 1px 2px rgba(0,0,0,0.04);
+  height: 100%;
+}
+.nep-role-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 20px 25px rgba(0,0,0,0.06), 0 10px 10px rgba(0,0,0,0.03);
+  border-color: transparent;
+}
+.nep-role-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+  transition: height 0.25s;
+}
+.nep-role-card:hover::before {
+  height: 4px;
+}
+.nep-role-card__icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+}
+.nep-role-card h3 {
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  color: #1e293b;
+}
+.nep-role-card__desc {
+  font-size: 12px;
+  color: #64748b;
+  line-height: 1.6;
+  flex: 1;
+}
+.nep-role-card__tag {
+  align-self: flex-start;
+  font-size: 10px;
+  font-weight: 600;
+  padding: 3px 10px;
+  border-radius: 4px;
+  letter-spacing: 0.03em;
+}
+/* NEPS */
+.nep-role-card--neps::before { background: #3b82f6; }
+.nep-role-card--neps:hover { border-color: #60a5fa; box-shadow: 0 12px 30px rgba(59,130,246,0.12); }
+.nep-role-card--neps .nep-role-card__icon { background: #eff6ff; color: #2563eb; }
+.nep-role-card--neps .nep-role-card__tag { background: rgba(59,130,246,0.08); color: #2563eb; }
+/* NEPG */
+.nep-role-card--nepg::before { background: #22c55e; }
+.nep-role-card--nepg:hover { border-color: #4ade80; box-shadow: 0 12px 30px rgba(34,197,94,0.12); }
+.nep-role-card--nepg .nep-role-card__icon { background: #f0fdf4; color: #16a34a; }
+.nep-role-card--nepg .nep-role-card__tag { background: rgba(34,197,94,0.08); color: #16a34a; }
+/* NEPM */
+.nep-role-card--nepm::before { background: #f59e0b; }
+.nep-role-card--nepm:hover { border-color: #fbbf24; box-shadow: 0 12px 30px rgba(245,158,11,0.12); }
+.nep-role-card--nepm .nep-role-card__icon { background: #fefce8; color: #d97706; }
+.nep-role-card--nepm .nep-role-card__tag { background: rgba(245,158,11,0.08); color: #d97706; }
+/* NEPV */
+.nep-role-card--nepv::before { background: #06b6d4; }
+.nep-role-card--nepv:hover { border-color: #22d3ee; box-shadow: 0 12px 30px rgba(6,182,212,0.12); }
+.nep-role-card--nepv .nep-role-card__icon { background: #ecfeff; color: #0891b2; }
+.nep-role-card--nepv .nep-role-card__tag { background: rgba(6,182,212,0.08); color: #0891b2; }
+
+/* 统计栏 */
+.nep-stats-bar {
+  background: #fff;
+  border: 1px solid #e8ecf1;
+  border-radius: 12px;
+  box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+}
+.nep-stat-item {
+  text-align: center;
+}
+.nep-stat-item__num {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1e293b;
+  letter-spacing: -0.02em;
+}
+.nep-stat-item__lbl {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+/* Hero */
+.nep-hero {
+  text-align: center;
+  margin-bottom: 52px;
+}
+.nep-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  background: rgba(34,197,94,0.08);
+  color: #15803d;
+  margin-bottom: 20px;
+  border: 1px solid rgba(34,197,94,0.12);
+}
+.nep-hero__badge::before {
+  content: '';
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #22c55e;
+  animation: nep-pulse 2s ease-in-out infinite;
+}
+@keyframes nep-pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.4; }
+}
+.nep-hero h1 {
+  font-size: clamp(32px, 5vw, 44px);
+  font-weight: 800;
+  color: #0f172a;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+  margin-bottom: 12px;
+}
+.nep-hero__gradient {
+  background: linear-gradient(135deg, #16a34a, #0891b2);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+.nep-hero p {
+  font-size: 15px;
+  color: #64748b;
+  max-width: 480px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   9. 通用卡片 (Card)
+   ========================================== */
+.nep-card {
+  background: var(--nep-surface);
+  border: 1px solid var(--nep-border);
+  border-radius: var(--nep-radius);
+  box-shadow: var(--nep-shadow);
+}
+.nep-card-header {
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--nep-border);
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--nep-text);
+}
+
+/* ==========================================
+   10. KPI 统计卡片
+   ========================================== */
+.nep-kpi {
+  background: #fff;
+  border: 1px solid #e8ecf1;
+  border-radius: 8px;
+  padding: 18px 20px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: var(--nep-shadow);
+}
+.nep-kpi::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 3px;
+}
+.nep-kpi__val {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.nep-kpi__lbl {
+  font-size: 12px;
+  color: var(--nep-text-muted);
+  margin-top: 2px;
+}
+
+/* ==========================================
+   11. 表格 (Table)
+   ========================================== */
+.nep-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+.nep-table thead th {
+  background: #fafcfb;
+  padding: 9px 10px;
+  text-align: left;
+  font-weight: 600;
+  color: var(--nep-text-sec);
+  border-bottom: 1px solid var(--nep-border);
+  font-size: 11px;
+  letter-spacing: 0.02em;
+}
+.nep-table tbody td {
+  padding: 9px 10px;
+  border-bottom: 1px solid #f1f5f9;
+  color: var(--nep-text);
+}
+.nep-table tbody tr:hover {
+  background: #fafcfb;
+}
+
+/* ==========================================
+   12. 徽章 (Badges)
+   ========================================== */
+.nep-badge {
+  display: inline-block;
+  padding: 3px 10px;
+  border-radius: 12px;
+  font-size: 11px;
+  font-weight: 600;
+}
+.nep-badge--green  { background: #dcfce7; color: #15803d; }
+.nep-badge--yellow { background: #fef9c3; color: #a16207; }
+.nep-badge--orange { background: #ffedd5; color: #c2410c; }
+.nep-badge--red    { background: #fee2e2; color: #b91c1c; }
+.nep-badge--purple { background: #f3e8ff; color: #7c3aed; }
+.nep-badge--blue   { background: #dbeafe; color: #1d4ed8; }
+.nep-badge--gray   { background: #f1f5f9; color: #475569; }
+
+/* ==========================================
+   13. AQI 等级选择卡片
+   ========================================== */
+.nep-aqi-grid {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nep-aqi-card {
+  flex: 1;
+  min-width: 60px;
+  padding: 12px 8px;
+  border: 2px solid #e8ecf1;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  background: #fff;
+}
+.nep-aqi-card:hover {
+  border-color: #93c5fd;
+}
+.nep-aqi-card__num {
+  font-size: 24px;
+  font-weight: 800;
+  display: block;
+  line-height: 1.2;
+}
+.nep-aqi-card__name {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 2px;
+}
+.nep-aqi-card--lv1 { border-left: 3px solid #22c55e; }
+.nep-aqi-card--lv2 { border-left: 3px solid #eab308; }
+.nep-aqi-card--lv3 { border-left: 3px solid #f97316; }
+.nep-aqi-card--lv4 { border-left: 3px solid #ef4444; }
+.nep-aqi-card--lv5 { border-left: 3px solid #a855f7; }
+.nep-aqi-card--selected.nep-aqi-card--lv1 { border-color: #22c55e; background: #f0fdf4; color: #16a34a; font-weight: 700; }
+.nep-aqi-card--selected.nep-aqi-card--lv2 { border-color: #eab308; background: #fefce8; color: #a16207; font-weight: 700; }
+.nep-aqi-card--selected.nep-aqi-card--lv3 { border-color: #f97316; background: #fff7ed; color: #c2410c; font-weight: 700; }
+.nep-aqi-card--selected.nep-aqi-card--lv4 { border-color: #ef4444; background: #fef2f2; color: #b91c1c; font-weight: 700; }
+.nep-aqi-card--selected.nep-aqi-card--lv5 { border-color: #a855f7; background: #faf5ff; color: #7c3aed; font-weight: 700; }
+
+/* ==========================================
+   14. 观测选项 (Observation Options)
+   ========================================== */
+.nep-obs-opt {
+  display: block;
+  width: 100%;
+  padding: 10px 6px;
+  border: 2px solid #e8ecf1;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 12px;
+  background: #fff;
+  margin-bottom: 5px;
+  font-family: inherit;
+}
+.nep-obs-opt:hover {
+  border-color: #93c5fd;
+}
+.nep-obs-opt--selected {
+  border-color: #2980b9;
+  background: #eff6ff;
+  font-weight: 600;
+  color: #2980b9;
+}
+
+/* ==========================================
+   15. 任务列表项 (NEPG)
+   ========================================== */
+.nep-task-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 16px;
+  background: #fff;
+  border: 1px solid #e8ecf1;
+  border-radius: 6px;
+  margin-bottom: 6px;
+  transition: all 0.15s;
+  cursor: pointer;
+}
+.nep-task-item:hover {
+  border-color: #4ade80;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+}
+.nep-task-item__addr {
+  font-size: 13px;
+  font-weight: 600;
+  color: #2c3e50;
+  margin-bottom: 2px;
+}
+.nep-task-item__meta {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 4px;
+}
+.nep-task-item__meta span {
+  margin-right: 12px;
+}
+
+/* ==========================================
+   16. AQI 实测选择器 (NEPG)
+   ========================================== */
+.nep-aqi-opt {
+  flex: 1;
+  padding: 10px 4px;
+  border: 2px solid #e8ecf1;
+  border-radius: 6px;
+  text-align: center;
+  cursor: pointer;
+  transition: all 0.15s;
+  font-size: 11px;
+  background: #fff;
+}
+.nep-aqi-opt:hover {
+  border-color: #4ade80;
+}
+.nep-aqi-opt--selected {
+  border-color: #22c55e;
+  background: #f0fdf4;
+  font-weight: 700;
+  color: #16a34a;
+}
+.nep-aqi-opt__lv {
+  font-size: 20px;
+  font-weight: 800;
+  display: block;
+}
+.nep-aqi-opt__nm {
+  font-size: 10px;
+  color: #94a3b8;
+}
+
+/* 综合AQI结果条 */
+.nep-result-bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  background: #f0fdf4;
+  border: 1px solid #4ade80;
+  border-radius: 6px;
+  margin-top: 6px;
+}
+.nep-result-bar__val {
+  font-size: 20px;
+  font-weight: 800;
+  color: #16a34a;
+}
+
+/* ==========================================
+   17. 管理员指派推荐卡片
+   ========================================== */
+.nep-suggest-card {
+  background: linear-gradient(135deg, #f0fdf4, #ecfdf5);
+  border: 2px solid #22c55e;
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.nep-suggest-card__label {
+  font-size: 10px;
+  font-weight: 700;
+  color: #16a34a;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin-bottom: 6px;
+}
+.nep-suggest-card__name {
+  font-size: 15px;
+  color: #2c3e50;
+}
+.nep-suggest-card__hint {
+  font-size: 11px;
+  color: #16a34a;
+  margin-bottom: 10px;
+}
+
+/* ==========================================
+   18. 大屏/仪表盘 (Dashboard)
+   ========================================== */
+.nep-dashboard {
+  padding: 24px 28px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+.nep-chart-panel {
+  background: var(--nep-surface);
+  border: 1px solid var(--nep-border);
+  border-radius: var(--nep-radius);
+  padding: 18px;
+  box-shadow: var(--nep-shadow);
+}
+.nep-chart-panel h3 {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--nep-text);
+  margin-bottom: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--nep-border);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nep-chart-panel h3::before {
+  content: '';
+  width: 3px;
+  height: 14px;
+  border-radius: 2px;
+  background: var(--nep-primary);
+}
+
+/* ==========================================
+   19. 决策者预警列表
+   ========================================== */
+.nep-alert-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  margin-bottom: 4px;
+  border-radius: 6px;
+  background: #fafafa;
+  border: 1px solid #e8ecf1;
+  font-size: 11px;
+}
+.nep-alert-item--severe {
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+.nep-alert-item--severe .nep-alert-item__msg {
+  color: #dc2626;
+}
+.nep-alert-item__time {
+  color: #94a3b8;
+  font-size: 10px;
+}
+
+/* ==========================================
+   20. 网格地址选择页顶部条
+   ========================================== */
+.nep-simple-topbar {
+  background: #1a5276;
+  color: #fff;
+  padding: 10px 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 13px;
+}
+.nep-simple-topbar a {
+  color: #aed6f1;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+/* ==========================================
+   21. Footer 页脚
+   ========================================== */
+.nep-footer {
+  font-size: 11px;
+  color: var(--nep-text-muted);
+  text-align: center;
+  padding: 20px;
+}
+
+/* ==========================================
+   22. 热力图提示框
+   ========================================== */
+.nep-heatmap-tooltip {
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* ==========================================
+   23. Nav Pills
+   ========================================== */
+.nav-pills .nav-link {
+  color: var(--nep-text-sec);
+  font-size: 13px;
+  border-radius: 6px;
+}
+.nav-pills .nav-link.active {
+  background: var(--nep-primary);
+  color: #fff;
+}
+
+/* ==========================================
+   24. 页面区域切换
+   ========================================== */
+.nep-page-section {
+  display: none;
+}
+.nep-page-section--active {
+  display: block;
+}
+
+/* ==========================================
+   25. NEPM 管理员按钮
+   ========================================== */
+.nep-btn-warning-gradient {
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+  border: none;
+  color: #fff;
+  font-weight: 600;
+}
+.nep-btn-warning-gradient:hover {
+  background: linear-gradient(135deg, #d97706, #b45309);
+  color: #fff;
+}
+
+/* ==========================================
+   26. 网格覆盖率进度条
+   ========================================== */
+.nep-cov-card {
+  background: #fafcfb;
+  border: 1px solid #e8ecf1;
+  border-radius: 6px;
+  padding: 18px;
+  text-align: center;
+}
+.nep-cov-card__val {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+.nep-cov-card__lbl {
+  font-size: 11px;
+  color: #94a3b8;
+  margin-top: 3px;
+}

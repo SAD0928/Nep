@@ -1,0 +1,31 @@
+<!-- NEP 公共侧边栏片段 -->
+<aside th:fragment="sidebar(userName, userAvatar, menuItems)" class="nep-sidebar d-flex flex-column position-fixed top-0 start-0 bottom-0 shadow-sm"
+       style="width:210px;z-index:100">
+  <div class="sidebar-header">
+    <div class="d-flex align-items-center gap-2 fw-bold" style="font-size:13px">
+      <span class="d-inline-flex align-items-center justify-content-center rounded-2 text-white"
+            th:style="'width:26px;height:26px;background:linear-gradient(135deg,' + ${sidebarAccent} + ',#0ea5e9)'"
+            style="width:26px;height:26px;background:linear-gradient(135deg,#2980b9,#0ea5e9);font-size:12px;">N</span>
+      <span th:text="${brand} ?: 'NEP'">NEP</span>
+    </div>
+    <div class="text-muted" style="font-size:10px;margin-left:34px" th:text="${version} ?: 'v1.0'">v1.0</div>
+  </div>
+  <nav class="flex-grow-1 overflow-auto py-2">
+    <div th:each="section : ${menuItems}" class="mb-1">
+      <div th:if="${section.section}" class="text-uppercase fw-semibold text-muted px-3 py-2"
+           style="font-size:10px;letter-spacing:0.05em" th:text="${section.section}">菜单</div>
+      <a th:each="item : ${section.items}"
+         th:href="${item.url}"
+         th:classappend="${item.active} ? 'active' : ''"
+         class="nav-link d-flex align-items-center gap-2"
+         th:text="${item.label}"
+         style="font-size:12px">菜单项</a>
+    </div>
+  </nav>
+  <div class="px-3 py-2 border-top d-flex align-items-center gap-2" style="font-size:11px">
+    <span class="d-inline-flex align-items-center justify-content-center rounded-circle text-white"
+          style="width:24px;height:24px;background:linear-gradient(135deg,#2980b9,#0ea5e9);font-size:10px;font-weight:700">U</span>
+    <span class="text-muted" th:text="${userName} ?: '用户'">用户</span>
+    <a class="text-danger ms-auto text-decoration-none" onclick="logout()" style="cursor:pointer;font-size:10px">退出</a>
+  </div>
+</aside>

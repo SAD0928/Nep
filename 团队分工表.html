@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>团队分工表</title>
+<style>
+  @page { size: A4; margin: 2cm; }
+  body { font-family: '宋体', SimSun, serif; font-size: 10.5pt; color: #000; line-height: 1.6; }
+  h2 { text-align: center; font-size: 16pt; margin-bottom: 0; }
+  .subtitle { text-align: center; color: #666; font-size: 10pt; margin-bottom: 18pt; }
+  h3 { font-size: 12pt; margin-top: 18pt; margin-bottom: 6pt; }
+  table { border-collapse: collapse; width: 100%; margin-bottom: 12pt; }
+  th, td { border: 1px solid #000; padding: 5px 7px; vertical-align: top; }
+  th { background-color: #d9e2f3; font-weight: bold; text-align: center; }
+  .center { text-align: center; }
+</style>
+</head>
+<body>
+
+<h2>团队分工表</h2>
+<p class="subtitle">东软环保公众监督系统（NEP）— 3人小组</p>
+
+<!-- ====== 表1：总体分工 ====== -->
+<h3>一、总体分工</h3>
+<table>
+  <tr><th style="width:8%">序号</th><th style="width:18%">角色</th><th style="width:42%">负责模块</th><th style="width:32%">核心产出</th></tr>
+  <tr>
+    <td class="center">1</td>
+    <td class="center">组长 / 后端架构</td>
+    <td>SSM框架搭建、数据库设计、NEPM管理员端、NEPV统计聚合</td>
+    <td>~18个Java/XML文件 + init.sql</td>
+  </tr>
+  <tr>
+    <td class="center">2</td>
+    <td class="center">后端开发工程师</td>
+    <td>NEPS公众监督员后端、NEPG网格员后端</td>
+    <td>~10个Java文件（含Mapper XML）</td>
+  </tr>
+  <tr>
+    <td class="center">3</td>
+    <td class="center">前端全栈 / 可视化</td>
+    <td>Bootstrap主题、全部前端页面、ECharts图表、中国地图热力图</td>
+    <td>~16个前端文件 + ECharts工具库</td>
+  </tr>
+  <tr>
+    <td class="center">—</td>
+    <td class="center">三人共同</td>
+    <td>前后端联调、集成测试、文档编写</td>
+    <td>项目报告 + 答辩材料</td>
+  </tr>
+</table>
+
+<!-- ====== 表2：详细分工 ====== -->
+<h3>二、详细分工</h3>
+<table>
+  <tr><th style="width:18%">成员</th><th style="width:40%">负责范围</th><th style="width:42%">关键职责</th></tr>
+  <tr>
+    <td class="center"><b>成员A</b><br>组长 / 后端架构</td>
+    <td>
+      • common层（Result、异常处理、分页）<br>
+      • config层（Security、DataInitializer）<br>
+      • mvc层（WebMvc、ObjectMapper）<br>
+      • entity + mapper（7实体 + 7Mapper）<br>
+      • NepmService / NepmController<br>
+      • NepvController<br>
+      • PageController<br>
+      • XML配置（Spring + MyBatis + web.xml）<br>
+      • init.sql 建库建表
+    </td>
+    <td>
+      • 数据库7表ER设计<br>
+      • SSM框架搭建与整合<br>
+      • DataInitializer启动数据初始化<br>
+      • 智能指派算法（本地→同省→跨省三层策略）<br>
+      • 5项统计数据聚合<br>
+      • API聚合单接口设计<br>
+      • Spring Security安全配置<br>
+      • 统一页面路由
+    </td>
+  </tr>
+  <tr>
+    <td class="center"><b>成员B</b><br>后端开发工程师</td>
+    <td>
+      • NepsService / NepsController<br>
+      • NepgService / NepgController<br>
+      • 相关Mapper接口及XML映射
+    </td>
+    <td>
+      • NEPS注册/登录（BCrypt + 手机号识别）<br>
+      • 省市级联查询（34省 + 城市二级联动）<br>
+      • 监督报告提交（三通道感官数据 + AQI预估）<br>
+      • 历史反馈分页查询<br>
+      • 密码重置<br>
+      • NEPG登录 + 空表兜底创建网格员<br>
+      • 任务列表（待处理/已完成）<br>
+      • AQI实测提交（三指标 + MAX综合等级）
+    </td>
+  </tr>
+  <tr>
+    <td class="center"><b>成员C</b><br>前端全栈 / 可视化</td>
+    <td>
+      • nep-theme.css（26分区BEM）<br>
+      • nep-charts.js（ECharts工具库）<br>
+      • 3个fragments（head / topbar / sidebar）<br>
+      • 门户首页（index.html）<br>
+      • NEPS前端（5页）<br>
+      • NEPG前端（2页）<br>
+      • NEPM前端（1页）<br>
+      • NEPV大屏前端（2页）
+    </td>
+    <td>
+      • Bootstrap 5主题设计（品牌色系统）<br>
+      • BEM CSS命名体系（1128行）<br>
+      • Thymeleaf模板片段复用<br>
+      • 中国地图热力图（GeoJSON + visualMap）<br>
+      • ECharts 6图表函数 + 实例缓存管理<br>
+      • 60s实时数据刷新 + 实时时钟<br>
+      • 响应式适配（768px断点）<br>
+      • 四种角色差异化品牌配色
+    </td>
+  </tr>
+</table>
+
+<!-- ====== 表3：技术栈分工矩阵 ====== -->
+<h3>三、技术栈分工矩阵</h3>
+<table>
+  <tr><th style="width:40%">技术层</th><th style="width:20%">成员A</th><th style="width:20%">成员B</th><th style="width:20%">成员C</th></tr>
+  <tr><td>SSM框架搭建（web.xml + Spring XML）</td><td class="center">●</td><td></td><td></td></tr>
+  <tr><td>MyBatis + PageHelper ORM</td><td class="center">●</td><td class="center">●</td><td></td></tr>
+  <tr><td>XML Mapper编写</td><td class="center">●</td><td class="center">●</td><td></td></tr>
+  <tr><td>Spring Security配置</td><td class="center">●</td><td></td><td></td></tr>
+  <tr><td>MySQL数据库设计 + init.sql</td><td class="center">●</td><td></td><td></td></tr>
+  <tr><td>NEPS / NEPG REST API</td><td></td><td class="center">●</td><td></td></tr>
+  <tr><td>NEPM / NEPV REST API</td><td class="center">●</td><td></td><td></td></tr>
+  <tr><td>智能指派算法</td><td class="center">●</td><td></td><td></td></tr>
+  <tr><td>DataInitializer数据初始化</td><td class="center">●</td><td></td><td></td></tr>
+  <tr><td>PageController页面路由</td><td class="center">●</td><td></td><td></td></tr>
+  <tr><td>Bootstrap 5组件</td><td></td><td></td><td class="center">●</td></tr>
+  <tr><td>BEM CSS主题（nep-theme.css）</td><td></td><td></td><td class="center">●</td></tr>
+  <tr><td>Thymeleaf模板</td><td></td><td></td><td class="center">●</td></tr>
+  <tr><td>ECharts图表 + 工具库</td><td></td><td></td><td class="center">●</td></tr>
+  <tr><td>中国地图热力图</td><td></td><td></td><td class="center">●</td></tr>
+  <tr><td>响应式布局</td><td></td><td></td><td class="center">●</td></tr>
+  <tr><td>前后端联调</td><td class="center">●</td><td class="center">●</td><td class="center">●</td></tr>
+</table>
+
+</body>
+</html>
